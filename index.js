@@ -9,17 +9,20 @@ function createBot() {
     version: '1.21.4'
   })
 
-  bot.on('login', () => console.log('تم تسجيل الدخول'))
+  bot.on('login', () => {
+    bot.physicsEnabled = false
+    console.log('تم تسجيل الدخول')
+  })
 
   bot.on('spawn', () => {
+    bot.physicsEnabled = false
     console.log('البوت دخل العالم')
     setInterval(() => {
-      bot.setControlState('jump', true)
-      setTimeout(() => bot.setControlState('jump', false), 500)
+      bot.swingArm()
     }, 30000)
   })
 
-  bot.on('kicked', (reason) => console.log('انطرد:', reason))
+  bot.on('kicked', (reason) => console.log('انطرد:', JSON.stringify(reason)))
   bot.on('end', (reason) => {
     console.log('انقطع الاتصال:', reason)
     setTimeout(createBot, 10000)
