@@ -1,8 +1,4 @@
 const mineflayer = require('mineflayer')
-const http = require('http')
-
-http.createServer((req, res) => res.end('OK'))
-  .listen(process.env.PORT || 3000)
 
 function createBot() {
   const bot = mineflayer.createBot({
