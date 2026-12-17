@@ -13,12 +13,15 @@ function createBot(username) {
   })
 
   let timer
+
+  bot.on('login', () => {
+    bot.physicsEnabled = false
+  })
+
   bot.on('spawn', () => {
+    bot.physicsEnabled = false
     console.log(username, 'دخل العالم')
-    timer = setInterval(() => {
-      bot.setControlState('jump', true)
-      setTimeout(() => bot.setControlState('jump', false), 500)
-    }, 30000)
+    timer = setInterval(() => bot.swingArm(), 30000)
   })
 
   bot.on('kicked', (reason) => console.log(username, 'انطرد:', JSON.stringify(reason)))
@@ -30,5 +33,4 @@ function createBot(username) {
   bot.on('error', console.log)
 }
 
-// فاصل 5 ثواني بين كل بوت عشان السيرفر ما يرفض الاتصالات السريعة
 BOTS.forEach((name, i) => setTimeout(() => createBot(name), i * 5000))
