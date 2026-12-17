@@ -6,7 +6,7 @@ function createBot() {
     host: 'injarnSMP.aternos.me',
     port: 22819,
     username: 'AFK_Bot',
-    version: '1.21.4'
+    version: '1.21.1'
   })
 
   bot.on('login', () => {
