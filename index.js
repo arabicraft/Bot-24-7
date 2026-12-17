@@ -1,6 +1,6 @@
 const mineflayer = require('mineflayer')
 
-const VERSION = '1.21.1' // حط النسخة اللي نجحت معك
+const VERSION = '1.20.4' // حط النسخة اللي نجحت معك
 const BOTS = ['AFK_Bot', 'AFK_Bot2']
 
 function createBot(username) {
