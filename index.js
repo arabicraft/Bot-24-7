@@ -2,7 +2,7 @@ const mineflayer = require('mineflayer')
 
 function createBot() {
   const bot = mineflayer.createBot({
-    host: 'injarnSMP.aternos.me:22819',
+    host: 'injarnSMP.aternos.me',
     port: 22819,
     username: 'AFK_Bot',
     version: '1.21.4'
