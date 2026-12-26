@@ -17,3 +17,5 @@ jobs:
           node-version: 20
       - run: npm install
       - run: node index.js
+        env:
+          BOT_PASS: ${{ secrets.BOT_PASS }}
