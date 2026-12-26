@@ -20,6 +20,11 @@ function createBot(username) {
 
   bot.on('spawn', () => {
     bot.physicsEnabled = false
+    setTimeout(() => {
+      const pass = process.env.BOT_PASS
+      bot.chat(`/register ${pass} ${pass}`)
+      bot.chat(`/login ${pass}`)
+    }, 3000)
     console.log(username, 'دخل العالم')
     timer = setInterval(() => bot.swingArm(), 30000)
   })
